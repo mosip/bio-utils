@@ -102,7 +102,7 @@ CommonUtil.convertISOImageType(
 
 - JDK 21
 - Maven 3.9+
-- Parent reactor built (or `kernel-core` 1.4.1-SNAPSHOT available)
+- Parent reactor built (or the latest `kernel-core` version pinned in [the root POM](../pom.xml) available)
 
 ## Build
 

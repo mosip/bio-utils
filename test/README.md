@@ -22,7 +22,7 @@ Always run from the **`test/`** directory so `/BiometricInfo/...` resolves corre
 
 - JDK 21
 - Maven 3.9+
-- Commons `kernel-core` **1.4.1-SNAPSHOT** installed (or available from your snapshot repo)
+- Install the latest Commons `kernel-core` version pinned in [the root POM](../pom.xml), or use your snapshot repo
 
 ### 2. Build dependencies + this module
 

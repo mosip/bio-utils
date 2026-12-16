@@ -35,7 +35,7 @@ Maven coordinates: `io.mosip.kernel:kernel-biometrics-api`
 
 - JDK 21
 - Maven 3.9+
-- `io.mosip.kernel:kernel-core:1.4.1-SNAPSHOT`
+- `io.mosip.kernel:kernel-core:latest`
 
 ## Build
 

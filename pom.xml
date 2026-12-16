@@ -21,7 +21,7 @@
 		MOSIP biometric utility libraries: ISO/IEC 19794 encode/decode (finger, face, iris),
 		CBEFF XML (ISO/IEC 19785) helpers, biometric SPI contracts (IBioApi / IBioApiV2), and a
 		reflection-based BioSDK provider bridge. Pure library JARs for Maven Central — Boot 4.1.1,
-		Java 21, no kernel-bom. Depends on commons kernel-core 1.4.1-SNAPSHOT.
+		Java 21, no kernel-bom. Depends on commons kernel-core.
 	</description>
 	<url>https://github.com/mosip/bio-utils</url>
 
@@ -65,7 +65,7 @@
 
 		<!-- ── MOSIP (external — no kernel-bom) ─────────────────────────────── -->
 		<!-- commons/kernel must be installed locally for this SNAPSHOT. -->
-		<kernel.core.version>1.4.1-SNAPSHOT</kernel.core.version>
+		<kernel.core.version>1.4.0-SNAPSHOT</kernel.core.version>
 		<!-- Reactor sibling versions follow ${project.version}. -->
 		<kernel.biometrics.api.version>${project.version}</kernel.biometrics.api.version>
 		<kernel.cbeffutil.api.version>${project.version}</kernel.cbeffutil.api.version>
