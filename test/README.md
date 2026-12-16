@@ -42,14 +42,14 @@ Still in `test/`:
 mvn -q dependency:copy-dependencies -DoutputDirectory=target/lib -DincludeScope=runtime
 ```
 
-Optional: override jar version (default `1.4.1-SNAPSHOT`):
+Optional: override jar version (default `1.4.0-SNAPSHOT`):
 
 ```text
 # Windows
-set BIOUTILS_VERSION=1.4.1-SNAPSHOT
+set BIOUTILS_VERSION=1.4.0-SNAPSHOT
 
 # Linux / macOS
-export BIOUTILS_VERSION=1.4.1-SNAPSHOT
+export BIOUTILS_VERSION=1.4.0-SNAPSHOT
 ```
 
 ### 4. Run samples via `.bat` (Windows) or `.sh` (Linux / macOS)

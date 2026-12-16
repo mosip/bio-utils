@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
-if not defined BIOUTILS_VERSION set BIOUTILS_VERSION=1.4.1-SNAPSHOT
+if not defined BIOUTILS_VERSION set BIOUTILS_VERSION=1.4.0-SNAPSHOT
 set VER=%BIOUTILS_VERSION%
 if exist "target\bioutils-%VER%.jar" (
   set "CP=target\bioutils-%VER%.jar;target\lib\*"

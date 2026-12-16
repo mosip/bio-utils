@@ -3,7 +3,7 @@ COPYRIGHT NOTICES — bio-utils
 ================================================================================
 
 bio-utils is MPL 2.0 (see ../LICENSE). Spring Boot 4.1.1 / Java 21.
-Versions match the reactor pom.xml (biometrics 1.4.1-SNAPSHOT).
+Versions match the reactor pom.xml (biometrics 1.4.0-SNAPSHOT).
 License texts in this directory.
 
 --------------------------------------------------------------------------------

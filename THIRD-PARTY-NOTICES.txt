@@ -2,7 +2,7 @@ THIRD-PARTY-NOTICES
 
 This project includes third-party packages that are distributed under various open-source licenses. Below is a list of packages and their associated licenses.
 
-Reactor: io.mosip.biometrics:biometrics 1.4.1-SNAPSHOT
+Reactor: io.mosip.biometrics:biometrics 1.4.0-SNAPSHOT
 Parent: org.springframework.boot:spring-boot-starter-parent 4.1.1 (Java 21)
 Policy: no kernel-bom; commons kernel-core is pinned directly. See licenses/NOTICE for the MOSIP MPL compatibility matrix.
 
@@ -10,7 +10,7 @@ Policy: no kernel-bom; commons kernel-core is pinned directly. See licenses/NOTI
 Package: MOSIP Bio Utils (this repository)
 Artifacts: biometrics (parent), kernel-biometrics-api, kernel-cbeffutil-api,
   kernel-biosdk-provider, biometrics-util
-Version: 1.4.1-SNAPSHOT
+Version: 1.4.0-SNAPSHOT
 License: Mozilla Public License 2.0
 Homepage: https://github.com/mosip/bio-utils
 ================================================================================

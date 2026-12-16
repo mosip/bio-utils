@@ -10,7 +10,7 @@
 
 This repository publishes **library JARs only** (no deployable REST services). Consuming MOSIP modules (registration, ID repository, authentication, and others) depend on these artifacts for consistent biometric processing.
 
-Parent Maven coordinates: `io.mosip.biometrics:biometrics` (`1.4.1-SNAPSHOT`).
+Parent Maven coordinates: `io.mosip.biometrics:biometrics` (`1.4.0-SNAPSHOT`).
 
 ## Features
 

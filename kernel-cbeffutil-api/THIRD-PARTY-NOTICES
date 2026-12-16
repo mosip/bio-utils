@@ -2,12 +2,12 @@ THIRD-PARTY-NOTICES
 
 This module includes third-party packages that are distributed under various open-source licenses. Below is a list of packages and their associated licenses.
 
-Module: io.mosip.kernel:kernel-cbeffutil-api 1.4.1-SNAPSHOT
+Module: io.mosip.kernel:kernel-cbeffutil-api 1.4.0-SNAPSHOT
 Parent: Spring Boot 4.1.1 · Java 21 · no kernel-bom
 
 ================================================================================
 Package: MOSIP Kernel CBEFF Util API (this module)
-Version: 1.4.1-SNAPSHOT
+Version: 1.4.0-SNAPSHOT
 License: Mozilla Public License 2.0
 Homepage: https://github.com/mosip/bio-utils
 ================================================================================
@@ -22,7 +22,7 @@ Note: Pinned via kernel.core.version — not via kernel-bom.
 
 ================================================================================
 Package: MOSIP Kernel Biometrics API (io.mosip.kernel:kernel-biometrics-api)
-Version: 1.4.1-SNAPSHOT (reactor sibling)
+Version: 1.4.0-SNAPSHOT (reactor sibling)
 License: Mozilla Public License 2.0
 Homepage: https://github.com/mosip/bio-utils
 ================================================================================

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")"
-VER="${BIOUTILS_VERSION:-1.4.1-SNAPSHOT}"
+VER="${BIOUTILS_VERSION:-1.4.0-SNAPSHOT}"
 if [ -f "target/bioutils-${VER}.jar" ]; then
   CP="target/bioutils-${VER}.jar:target/lib/*"
 elif [ -f "bioutils-${VER}.jar" ]; then
