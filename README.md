@@ -38,7 +38,7 @@ Parent Maven coordinates: `io.mosip.biometrics:biometrics` (`1.4.0-SNAPSHOT`).
 | Maven | 3.9+ |
 | Spring Boot | **4.1.1** (via `spring-boot-starter-parent`) |
 | BOM policy | **No `kernel-bom`** — versions pinned in the parent POM |
-| Commons dependency | `io.mosip.kernel:kernel-core:1.4.1-SNAPSHOT` |
+| Commons dependency | Latest `io.mosip.kernel:kernel-core` version pinned in [`pom.xml`](pom.xml) |
 | JAXB for CBEFF | `javax.xml.bind` **2.3.x** (not Jakarta 4.x) |
 | Jackson | Jackson **2** via `spring-boot-jackson2` (Boot 4 defaults to Jackson 3) |
 | License | [Mozilla Public License 2.0](LICENSE) |
@@ -71,7 +71,7 @@ Prefer **`IBioApiV2.convertFormatV2`** over the deprecated `IBioApi.convertForma
 - **JDK:** 21
 - **Maven:** 3.9.6 or higher
 - **Git**
-- **commons `kernel-core` 1.4.1-SNAPSHOT** installed locally (or available from your snapshot repo):
+- Install the latest Commons `kernel-core` version pinned in [`pom.xml`](pom.xml), or make it available from your snapshot repo:
 
   ```text
   cd ../commons/kernel
