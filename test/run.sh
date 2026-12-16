@@ -1,7 +1,13 @@
 #!/bin/sh
-
-echo "Starting Bio Util Application..."
-
-nohup java -cp bioutils-1.2.1-SNAPSHOT.jar:lib/* io.mosip.biometrics.util.test.BioUtilApplication "io.mosip.biometrics.util.convert.jp2000.to.iso=0" "mosip.mock.sbi.biometric.type.face.folder.path=/BiometricInfo/Face/" "mosip.mock.sbi.biometric.type.file.jp2000=info.jp2" "mosip.mock.sbi.biometric.subtype.unknown=UNKNOWN" "io.mosip.biometrics.util.purpose.registration=REGISTRATION" > /tmp/mock_mds.log 2>&1 &
-
-echo "Ended  Bio Util Application."
+set -e
+cd "$(dirname "$0")"
+VER="${BIOUTILS_VERSION:-1.4.0-SNAPSHOT}"
+if [ -f "target/bioutils-${VER}.jar" ]; then
+  CP="target/bioutils-${VER}.jar:target/lib/*"
+elif [ -f "bioutils-${VER}.jar" ]; then
+  CP="bioutils-${VER}.jar:lib/*"
+else
+  echo "bioutils-${VER}.jar not found. Run: mvn clean package -Dgpg.skip=true && mvn -q dependency:copy-dependencies -DoutputDirectory=target/lib -DincludeScope=runtime" >&2
+  exit 1
+fi
+java -cp "$CP" io.mosip.biometrics.util.test.BioUtilApplication "io.mosip.biometrics.util.image.type.jp2000=0" "io.mosip.biometrics.util.convert.image.to.iso=0" "mosip.mock.sbi.biometric.type.face.folder.path=/BiometricInfo/Face/" "mosip.mock.sbi.biometric.type.file.image=info_face_registration.jp2" "mosip.mock.sbi.biometric.subtype.unknown=UNKNOWN" "io.mosip.biometrics.util.purpose.registration=REGISTRATION"
