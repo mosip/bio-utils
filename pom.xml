@@ -21,7 +21,7 @@
 		MOSIP biometric utility libraries: ISO/IEC 19794 encode/decode (finger, face, iris),
 		CBEFF XML (ISO/IEC 19785) helpers, biometric SPI contracts (IBioApi / IBioApiV2), and a
 		reflection-based BioSDK provider bridge. Pure library JARs for Maven Central — Boot 4.1.1,
-		Java 21, no kernel-bom. Depends on commons kernel-core.
+		Java 25, no kernel-bom. Depends on commons kernel-core.
 	</description>
 	<url>https://github.com/mosip/bio-utils</url>
 
@@ -35,9 +35,9 @@
 
 	<properties>
 		<!-- ── Java ─────────────────────────────────────────────────────────── -->
-		<java.version>21</java.version>
-		<maven.compiler.source>21</maven.compiler.source>
-		<maven.compiler.target>21</maven.compiler.target>
+		<java.version>25</java.version>
+		<maven.compiler.source>25</maven.compiler.source>
+		<maven.compiler.target>25</maven.compiler.target>
 		<!-- Empty default required for Surefire late replacement @{argLine} (JaCoCo agent). -->
 		<argLine />
 		<skipTests>false</skipTests>
@@ -64,8 +64,8 @@
 		<sonar.cpd.exclusions>**/dto/**,**/entity/**,**/config/**,**/api/**</sonar.cpd.exclusions>
 
 		<!-- ── MOSIP (external — no kernel-bom) ─────────────────────────────── -->
-		<!-- commons/kernel must be installed locally for this SNAPSHOT. -->
-		<kernel.core.version>1.4.0-SNAPSHOT</kernel.core.version>
+		<!-- Java 25 commons kernel-core 1.5.0-SNAPSHOT must be installed locally or published to the snapshot repo. -->
+		<kernel.core.version>1.5.0-SNAPSHOT</kernel.core.version>
 		<!-- Reactor sibling versions follow ${project.version}. -->
 		<kernel.biometrics.api.version>${project.version}</kernel.biometrics.api.version>
 		<kernel.cbeffutil.api.version>${project.version}</kernel.cbeffutil.api.version>
@@ -88,7 +88,7 @@
 		<!-- Last 2.x GAV (okhttp3 is a breaking rewrite for sample CLI only) -->
 		<!-- Source: https://central.sonatype.com/artifact/com.squareup.okhttp/okhttp -->
 		<okhttp.version>2.7.5</okhttp.version>
-		<!-- javax JAXB 2.3.x (JDK 21 has no JAXB; 4.x is Jakarta and breaks CBEFF) — same as commons -->
+		<!-- javax JAXB 2.3.x (JDK 25 has no JAXB; 4.x is Jakarta and breaks CBEFF) — same as commons -->
 		<jaxb.runtime.version>2.3.9</jaxb.runtime.version>
 		<jaxb-api-version>2.3.1</jaxb-api-version>
 	</properties>
@@ -213,7 +213,7 @@
 			</dependency>
 			<!--
 				jaxb-api (javax): JAXB 2.3 API for CBEFF XML bind (BIR / ObjectFactory).
-				JDK 21 has no JAXB on the classpath; Jakarta 4.x breaks existing CBEFF code —
+				JDK 25 has no JAXB on the classpath; Jakarta 4.x breaks existing CBEFF code —
 				stay on javax.xml.bind 2.3.x. Dual-license CDDL-1.1 OR GPL-2.0-with-CPE;
 				MOSIP elects CDDL-1.1.
 			-->
@@ -304,7 +304,7 @@
 				<configuration>
 					<skipTests>${skipTests}</skipTests>
 					<skip>false</skip>
-					<!-- JDK 21: @{argLine} keeps JaCoCo -->
+					<!-- JDK 25: @{argLine} keeps JaCoCo; illegal-access flag removed after JDK 16. -->
 					<argLine>@{argLine} --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED</argLine>
 				</configuration>
 			</plugin>

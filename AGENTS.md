@@ -30,7 +30,11 @@ mvn verify sonar:sonar -Psonar
 mvn clean install -Dgpg.skip=true -DskipTests
 ```
 
-Java 21 is required. All modules compile with `--enable-preview` enabled. The surefire plugin passes several `--add-opens` JVM flags for tests; these are already configured in each module's pom.xml.
+JDK 25 and Maven 3.9+ are required. `mvn -version` must run on JDK 25. The compiler uses `--release 25` (class file major version 69). Surefire keeps `@{argLine}` for JaCoCo and passes `--add-opens` flags. Do not add `--illegal-access=permit`.
+
+Install Java 25 commons `io.mosip.kernel:kernel-core:1.5.0-SNAPSHOT` before building (`cd <java25-commons>/kernel && mvn clean install -Dgpg.skip=true`). That snapshot is not on Central; CI needs it published or a local install. Then build the local Java 25 Key Manager against that commons. bio-utils does not depend on keymanager in Maven. `BiometricsSignatureHelper` builds the biometric JWT (BIR `Sb` / `PAYLOAD` / `BDB`); MOSIP services send that token to Key Manager for sign and verify. CI uses `mosip/kattu@develop-java25` with `JDK_VERSION: '25'` and does not start Key Manager.
+
+Keep Spring Boot 4.1.1, no `kernel-bom`, javax JAXB 2.3.x for CBEFF, and Jackson 2 via `spring-boot-jackson2`.
 
 ## Architecture Overview
 

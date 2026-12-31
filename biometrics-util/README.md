@@ -100,7 +100,7 @@ CommonUtil.convertISOImageType(
 
 ## Prerequisites
 
-- JDK 21
+- JDK 25
 - Maven 3.9+
 - Parent reactor built (or the latest `kernel-core` version pinned in [the root POM](../pom.xml) available)
 
