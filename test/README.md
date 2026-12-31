@@ -20,9 +20,9 @@ Always run from the **`test/`** directory so `/BiometricInfo/...` resolves corre
 
 ### 1. Prerequisites
 
-- JDK 21
+- JDK 25
 - Maven 3.9+
-- Install the latest Commons `kernel-core` version pinned in [the root POM](../pom.xml), or use your snapshot repo
+- Java 25 Commons `kernel-core` `1.5.0-SNAPSHOT` installed first (see [the root README](../README.md)). Key Manager is the runtime sign/verify service for biometric JWTs and is not started by these samples.
 
 ### 2. Build dependencies + this module
 

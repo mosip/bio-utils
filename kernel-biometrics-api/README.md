@@ -33,9 +33,10 @@ Maven coordinates: `io.mosip.kernel:kernel-biometrics-api`
 
 ## Prerequisites
 
-- JDK 21
+- JDK 25
 - Maven 3.9+
-- `io.mosip.kernel:kernel-core:latest`
+- Java 25 `io.mosip.kernel:kernel-core:1.5.0-SNAPSHOT` installed first
+- Key Manager is the runtime service that signs and verifies the biometric JWT built by `BiometricsSignatureHelper` (not a Maven dependency of this module)
 
 ## Build
 

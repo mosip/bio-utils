@@ -34,11 +34,11 @@ Parent Maven coordinates: `io.mosip.biometrics:biometrics` (`1.4.0-SNAPSHOT`).
 
 | Item | Value |
 | ---- | ----- |
-| Java | 21 |
+| Java | 25 (`--release 25`, class file major 69) |
 | Maven | 3.9+ |
 | Spring Boot | **4.1.1** (via `spring-boot-starter-parent`) |
 | BOM policy | **No `kernel-bom`** — versions pinned in the parent POM |
-| Commons dependency | Latest `io.mosip.kernel:kernel-core` version pinned in [`pom.xml`](pom.xml) |
+| Commons dependency | Java 25 `io.mosip.kernel:kernel-core:1.5.0-SNAPSHOT` |
 | JAXB for CBEFF | `javax.xml.bind` **2.3.x** (not Jakarta 4.x) |
 | Jackson | Jackson **2** via `spring-boot-jackson2` (Boot 4 defaults to Jackson 3) |
 | License | [Mozilla Public License 2.0](LICENSE) |
@@ -68,17 +68,28 @@ Prefer **`IBioApiV2.convertFormatV2`** over the deprecated `IBioApi.convertForma
 
 ## Prerequisites
 
-- **JDK:** 21
-- **Maven:** 3.9.6 or higher
+- **JDK:** 25 (`java -version` and `mvn -version` must both report 25)
+- **Maven:** 3.9 or higher
 - **Git**
-- Install the latest Commons `kernel-core` version pinned in [`pom.xml`](pom.xml), or make it available from your snapshot repo:
+- Install Java 25 Commons `kernel-core` **1.5.0-SNAPSHOT** before this reactor. `mosip/commons` `develop` and `develop-java25` are still Java 21 / `1.4.0-SNAPSHOT`. Use the migrated Java 25 commons tree (`jayesh12234/commons-2-java25`, [commons#1914](https://github.com/mosip/commons/pull/1914)):
 
   ```text
-  cd ../commons/kernel
+  cd <java25-commons>/kernel
   mvn clean install -Dgpg.skip=true
   ```
 
-Do **not** introduce `kernel-bom`. Do **not** parent `kernel-parent` without overriding `kernel.core.version` (that parent ties it to `${project.version}`).
+- Build and install the local Java 25 Key Manager against that same `kernel-core`. bio-utils does not declare a keymanager Maven dependency. `BiometricsSignatureHelper` builds the biometric JWT from BIR `Sb` / `PAYLOAD` / `BDB`; MOSIP services send that token to Key Manager for sign and verify. GitHub `mosip/keymanager` `develop` and `testrig-java25` are still Java 21.
+
+  ```text
+  cd <java25-keymanager>/kernel
+  mvn clean install -Dgpg.skip=true
+  ```
+
+`io.mosip.kernel:kernel-core:1.5.0-SNAPSHOT` is not on Maven Central snapshots. CI can resolve it only after that snapshot is published. Until then, install it locally before `mvn clean install`. Key Manager is a runtime service for biometric JWT sign/verify. bio-utils CI does not start Key Manager.
+
+CI uses `mosip/kattu` `@develop-java25` with `JDK_VERSION: '25'` (that workflow still defaults JDK to 21).
+
+Do **not** introduce `kernel-bom`. Do **not** switch CBEFF to Jakarta JAXB 4.x. Do **not** drop `spring-boot-jackson2`. Do **not** parent `kernel-parent` without overriding `kernel.core.version` (that parent ties it to `${project.version}`).
 
 ## Installation
 

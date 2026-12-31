@@ -32,7 +32,7 @@ XSD is loaded at runtime from configuration (`mosip.kernel.xsdstorage-uri` + `mo
 
 ## Prerequisites
 
-- JDK 21
+- JDK 25
 - Maven 3.9+
 - `kernel-biometrics-api` and `kernel-core` on the classpath
 - Configured CBEFF XSD URI when running inside a MOSIP service

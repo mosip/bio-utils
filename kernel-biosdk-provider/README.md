@@ -31,7 +31,7 @@ Maven coordinates: `io.mosip.kernel:kernel-biosdk-provider`
 
 ## Prerequisites
 
-- JDK 21
+- JDK 25
 - Maven 3.9+
 - Vendor SDK JAR(s) available on the **runtime** classpath of the host service
 - `kernel-biometrics-api` and `kernel-core`
